@@ -1,15 +1,15 @@
 /*
-  Quire Bindery design tokens. Change these six colors and the whole store follows.
-  The identity comes from bookbinding: bookcloth (the cobalt), linen thread (the red stitch line),
-  greyboard (rules and panels), endpaper (the marigold price tag), iron gall ink, blotting paper.
+  Tshirts Club design tokens. Change these six colors and the whole store follows.
+  Warm, garment-dyed colours: cream background, terracotta buttons, a green stitch line and a
+  marigold price tag. The token names are kept from the original theme.
 */
 :root {
-	--blotter: #f1f2f5; /* page background */
-	--ink: #161a33; /* text */
-	--cloth: #2e3bb8; /* primary: buttons, links */
-	--thread: #e2392d; /* the stitch line and sold-out marks; decoration, never body text */
-	--greyboard: #d5d8e1; /* rules, panels, image wells */
-	--endpaper: #f4b73f; /* price tags and badges */
+	--blotter: #f7f2ea; /* page background: garment-dyed cream */
+	--ink: #241c17; /* text */
+	--cloth: #a33b24; /* primary: buttons, links (terracotta) */
+	--thread: #2f7a64; /* the stitch line and sold-out marks; decoration, never body text */
+	--greyboard: #e6dccd; /* rules, panels, image wells */
+	--endpaper: #f2c14e; /* price tags and badges */
 
 	--ink-soft: color-mix(in oklab, var(--ink) 72%, var(--blotter));
 	--surface: #ffffff;
@@ -26,14 +26,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--blotter: #10121f;
-		--ink: #e9eaf2;
-		--cloth: #8f9bff;
-		--thread: #ff6a5c;
-		--greyboard: #2a2e45;
-		--endpaper: #f4b73f;
-		--surface: #181b2c;
-		--on-cloth: #10121f;
+		--blotter: #17120f;
+		--ink: #f2ebe1;
+		--cloth: #f0926f;
+		--thread: #6cc3a6;
+		--greyboard: #34291f;
+		--endpaper: #f2c14e;
+		--surface: #211a15;
+		--on-cloth: #17120f;
 		--focus: var(--endpaper);
 	}
 }
@@ -122,7 +122,7 @@ a:hover {
 	top: 1rem;
 }
 
-/* The stitch: a running stitch in linen-thread red. Used under the header and around the Ask box. */
+/* The stitch: a dashed line in the thread colour, used under the header. */
 .stitch {
 	height: 0;
 	border: 0;

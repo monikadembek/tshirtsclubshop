@@ -19,14 +19,14 @@ const year = new Date().getFullYear();
 		</nav>
 		<nav aria-label="Policies">
 			<ul>
-				<li><a href={url('/shipping/')}>Shipping and returns</a></li>
+				<li><a href={url('/shipping/')}>Delivery and returns</a></li>
 				<li><a href={url('/terms/')}>Terms</a></li>
 				<li><a href={url('/privacy/')}>Privacy</a></li>
 			</ul>
 		</nav>
 	</div>
 	<div class="wrap small">
-		<p>&copy; {year} {store.name}. Payments by Stripe. Product answers by <a href="https://onetagai.com/?ref=astro-ai-shop">OneTag AI</a>.</p>
+		<p>&copy; {year} {store.name}. Sold through <a href={store.etsyShop}>Etsy</a>.</p>
 		<p>Theme: <a href="https://github.com/fengyiqicoder/astro-ai-shop">astro-ai-shop</a>, free and MIT licensed.</p>
 	</div>
 </footer>

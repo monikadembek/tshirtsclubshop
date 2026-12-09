@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 		...products.map((p) => `- [${p.data.title}](${abs(`/products/${p.id}/`)}): ${formatPrice(p.data.price, p.data.currency)}, ${categoryLabel(p.data.category)}${p.data.soldOut ? ', sold out' : ''}. ${p.data.summary}`),
 		'',
-		'## Shipping and returns',
+		'## Delivery and returns',
 		'',
 		...policies.map((p) => `- ${p.heading}: ${p.text}`),
 		'',
@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 		`- [Shop](${abs('/shop/')})`,
 		`- [About](${abs('/about/')})`,
-		`- [Shipping and returns](${abs('/shipping/')})`,
+		`- [Delivery and returns](${abs('/shipping/')})`,
 		`- [Contact](${abs('/contact/')}): ${store.email}`,
 		'',
 	];

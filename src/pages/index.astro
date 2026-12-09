@@ -15,11 +15,11 @@ const counts = store.categories.map((c) => ({ ...c, n: all.filter((p) => p.data.
 <Layout>
 	<section class="wrap hero">
 		<div class="hero-copy">
-			<h1>Notebooks sewn by hand, sold one at a time.</h1>
+			<h1>Original tees for cat people, runners and readers.</h1>
 			<p class="sub">{store.description}</p>
 			<div class="ctas">
 				<a class="btn" href={url('/shop/')}>See all {all.length} products</a>
-				<a class="btn btn--ghost" href={url('/about/')}>How we make them</a>
+				<a class="btn btn--ghost" href={url('/about/')}>Meet the sisters</a>
 			</div>
 		</div>
 		<a class="hero-item" href={url(`/products/${hero.id}/`)}>
@@ -34,7 +34,7 @@ const counts = store.categories.map((c) => ({ ...c, n: all.filter((p) => p.data.
 	{rest.length > 0 && (
 		<section class="wrap block" aria-labelledby="bench">
 			<div class="block-head">
-				<h2 id="bench">On the bench this month</h2>
+				<h2 id="bench">New on the shelf</h2>
 				<a href={url('/shop/')}>Everything in the shop</a>
 			</div>
 			<ProductGrid products={rest} headingLevel="h3" />
@@ -44,9 +44,9 @@ const counts = store.categories.map((c) => ({ ...c, n: all.filter((p) => p.data.
 	<section class="wrap block" aria-labelledby="buying">
 		<h2 id="buying">Buying here</h2>
 		<dl class="facts">
-			<div><dt>One product, one checkout</dt><dd>Every Buy button opens a Stripe payment page for that product. No account, no cart.</dd></div>
-			<div><dt>Out in 2 working days</dt><dd>In-stock items ship within 2 working days; sewn-to-order notebooks within 5.</dd></div>
-			<div><dt>30 days to change your mind</dt><dd>Return anything unused for a refund of the product price. <a href={url('/shipping/')}>Shipping and returns</a></dd></div>
+			<div><dt>Bought safely on Etsy</dt><dd>Every Buy button opens the design on our <a href={store.etsyShop}>Etsy shop</a>, where you pick your size and colour and pay.</dd></div>
+			<div><dt>Printed just for you</dt><dd>Each tee is made to order on a soft, 100% cotton Comfort Colors shirt.</dd></div>
+			<div><dt>Personalise it</dt><dd>Many designs take your names or text. Etsy shows delivery before you pay. <a href={url('/shipping/')}>Delivery and returns</a></dd></div>
 		</dl>
 	</section>
 
