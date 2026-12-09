@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { store, policies } from '../data/store';
 ---
-<Layout title="Shipping and returns" description={`Where ${store.name} ships, what it costs, how long it takes and how returns work.`}>
+<Layout title="Delivery and returns" description={`How ${store.name} delivers, and how returns and personalisation work.`}>
 	<div class="wrap page-head">
-		<h1>Shipping and returns</h1>
-		<p>The short version: flat shipping added at checkout, out in 2 working days, 30 days to return anything unused. The Ask box on every product page answers from this page too.</p>
+		<h1>Delivery and returns</h1>
+		<p>The short version: everything is made to order, Etsy shows the delivery cost and date before you pay, and we fix anything that arrives with a defect.</p>
 	</div>
 	<div class="wrap policies">
 		{policies.map((p) => (
@@ -15,7 +15,7 @@ import { store, policies } from '../data/store';
 			</section>
 		))}
 		<section>
-			<h2>How checkout works</h2>
+			<h2>How buying works</h2>
 			<p>{store.checkout}</p>
 		</section>
 	</div>

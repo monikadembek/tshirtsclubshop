@@ -7,13 +7,14 @@ import { getCollection } from 'astro:content';
 import { buyState, stripeMode, url } from '../lib/shop';
 const products = await getCollection('products');
 const states = products.map(buyState);
-const anyReal = states.some((s) => s.kind === 'buy');
+const anyReal = states.some((s) => s.kind === 'buy' || s.kind === 'etsy');
+const anyStripe = states.some((s) => s.kind === 'buy');
 ---
 {!anyReal && (
 	<p class="notice">Demo store: checkout is not connected yet. Nothing here can be bought. <a href="https://github.com/fengyiqicoder/astro-ai-shop#set-up-stripe">How to connect Stripe</a></p>
 )}
-{anyReal && stripeMode === 'test' && (
-	<p class="notice">Test mode: pay with card 4242 4242 4242 4242, any future date, any CVC. No money moves. <a href={url('/shipping/')}>Shipping and returns</a></p>
+{anyStripe && stripeMode === 'test' && (
+	<p class="notice">Test mode: pay with card 4242 4242 4242 4242, any future date, any CVC. No money moves. <a href={url('/shipping/')}>Delivery and returns</a></p>
 )}
 
 <style>

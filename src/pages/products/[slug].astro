@@ -3,7 +3,6 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Price from '../../components/Price.astro';
 import BuyBox from '../../components/BuyBox.astro';
-import AskProduct from '../../components/AskProduct.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import { store } from '../../data/store';
 import { url, categoryLabel, sortProducts, buyState, type Product } from '../../lib/shop';
@@ -114,11 +113,10 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 						))}
 					</div>
 				) : (
-					<p class="soft">No questions yet. Ask one in the box.</p>
+					<p class="soft">No questions yet. <a href={`mailto:${store.email}`}>Email us yours</a>.</p>
 				)}
-				<p class="soft policy">Shipping, returns and payment: <a href={url('/shipping/')}>read the policy</a>.</p>
+				<p class="soft policy">Delivery, returns and payment: <a href={url('/shipping/')}>read the policy</a>. Another question? Email <a href={`mailto:${store.email}`}>{store.email}</a>.</p>
 			</div>
-			<AskProduct product={product} />
 		</section>
 
 		{more.length > 0 && (
@@ -227,9 +225,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 	}
 	.qa {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(1.5rem, 5vw, 4.5rem);
-		align-items: start;
+		max-width: 46rem;
 		margin-top: clamp(4rem, 8vw, 6rem);
 	}
 	.qa h2 {
@@ -283,8 +279,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 		margin-bottom: 1.25rem;
 	}
 	@media (max-width: 52rem) {
-		.product,
-		.qa {
+		.product {
 			grid-template-columns: 1fr;
 		}
 		.media {

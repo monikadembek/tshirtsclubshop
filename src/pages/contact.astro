@@ -3,29 +3,30 @@ import Layout from '../layouts/Layout.astro';
 import { store } from '../data/store';
 import { url } from '../lib/shop';
 ---
-<Layout title="Contact" description={`Email ${store.name} about an order, a product or a return.`}>
+<Layout title="Contact" description={`Message ${store.name} about an order, a design or personalisation.`}>
 	<div class="wrap page-head">
-		<h1>Write to us.</h1>
+		<h1>Say hello.</h1>
 		<p>{store.hours}</p>
 	</div>
 	<div class="wrap contact">
 		<a class="mail" href={`mailto:${store.email}`}>{store.email}</a>
+		<p class="alt">Already ordered? You can also <a href={store.contactUrl}>message us on Etsy</a>.</p>
 		<dl>
 			<div>
 				<dt>About an order</dt>
-				<dd>Send it from the email address you paid with and include the product name. The Stripe receipt in your inbox has everything else we need.</dd>
+				<dd>Email us with your Etsy order number, or open the order in your Etsy purchases and use "Message seller".</dd>
 			</div>
 			<div>
-				<dt>About a product</dt>
-				<dd>Every product page has an Ask box that answers from the page itself. If the page does not cover it, email us and we will add the answer to the page.</dd>
+				<dt>About a design</dt>
+				<dd>Every product page lists the fabric, fit and common questions. If the page does not cover it, email us and we will add the answer.</dd>
 			</div>
 			<div>
-				<dt>Returns and damaged parcels</dt>
-				<dd>Read <a href={url('/shipping/')}>shipping and returns</a> first, then email us with a photo if something arrived damaged.</dd>
+				<dt>Personalisation and custom requests</dt>
+				<dd>Want a design changed or a name added in a different way? Email us before you order and we will send you a link if it is possible.</dd>
 			</div>
 			<div>
-				<dt>Workshop</dt>
-				<dd>{store.location}. We do not have a shop front, so we cannot take visitors or collections.</dd>
+				<dt>Something arrived wrong</dt>
+				<dd>Read <a href={url('/shipping/')}>delivery and returns</a>, then email us a photo of the defect with your order number.</dd>
 			</div>
 		</dl>
 	</div>
@@ -40,6 +41,10 @@ import { url } from '../lib/shop';
 		text-decoration-thickness: 3px;
 		text-decoration-color: var(--thread);
 		word-break: break-word;
+	}
+	.alt {
+		margin-top: 0.75rem;
+		color: var(--ink-soft);
 	}
 	dl {
 		margin: 3rem 0 0;

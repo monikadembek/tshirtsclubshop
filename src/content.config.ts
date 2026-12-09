@@ -17,14 +17,14 @@ const products = defineCollection({
 		imageAlt: z.string().optional(),
 		summary: z.string().max(200),
 		category: z.string(),
+		// The product's Etsy listing. When set, the Buy button opens it and Etsy handles checkout.
+		etsyUrl: z.url().optional(),
 		// Live and test Payment Links from the Stripe dashboard. PUBLIC_STRIPE_MODE picks one at build time.
 		paymentLink: z.string().default(''),
 		paymentLinkTest: z.string().default(''),
 		specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
 		faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 		badge: z.string().optional(),
-		// Example question shown in the empty Ask box.
-		askPlaceholder: z.string().optional(),
 		soldOut: z.boolean().default(false),
 		featured: z.boolean().default(false),
 		// Lower numbers come first in the shop.
